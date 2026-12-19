@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>رَصيد | إدارة مصاريفي</title>
+<style>
+:root{--bg:#0b1110;--panel:#121c19;--panel2:#172521;--line:#263a33;--text:#eef6f1;--muted:#91a69b;--green:#43d39e;--red:#ff727b;--gold:#e7bd69}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#1b3b30 0,transparent 38%),var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;min-height:100vh}
+.wrap{max-width:1120px;margin:auto;padding:28px 20px 55px}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:25px}.brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:15px;background:linear-gradient(135deg,#55e2ae,#17835e);display:grid;place-items:center;color:#062218;font-size:23px;font-weight:bold;box-shadow:0 8px 28px #20b57a33}.brand h1{font-size:22px;margin:0}.brand p{margin:4px 0 0;color:var(--muted);font-size:12px}.month{border:1px solid var(--line);border-radius:12px;padding:10px 13px;color:var(--muted);font-size:13px;background:#101a17}
+.hero{background:linear-gradient(120deg,#1b3b30,#13251f 65%,#17211d);border:1px solid #315545;border-radius:22px;padding:25px 27px;display:flex;justify-content:space-between;align-items:center;gap:20px;box-shadow:0 16px 45px #0003}.hero small{color:#b5d2c2}.hero h2{font-size:clamp(28px,5vw,42px);margin:10px 0 4px;letter-spacing:.3px}.hero .hint{color:#a5c2b2;font-size:13px}.hero-icon{font-size:48px;opacity:.8}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:17px 0 22px}.stat,.panel{background:var(--panel);border:1px solid var(--line);border-radius:17px}.stat{padding:17px}.stat .label{color:var(--muted);font-size:12px}.stat strong{display:block;font-size:22px;margin-top:9px}.green{color:var(--green)}.red{color:var(--red)}.gold{color:var(--gold)}.layout{display:grid;grid-template-columns: minmax(280px,.85fr) minmax(0,1.5fr);gap:17px}.panel{padding:20px}.panel h3{margin:0 0 17px;font-size:17px}.field{margin-bottom:13px}.field label{display:block;color:var(--muted);font-size:12px;margin-bottom:7px}input,select{width:100%;background:#0c1512;border:1px solid #2a4037;color:var(--text);border-radius:11px;padding:12px 13px;font:inherit;outline:none}input:focus,select:focus{border-color:var(--green)}.types{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}.type{border:1px solid var(--line);background:#0d1713;color:var(--muted);border-radius:11px;padding:11px;cursor:pointer;font:inherit}.type.active{border-color:var(--green);color:var(--green);background:#173328}.submit{width:100%;border:0;background:linear-gradient(120deg,#51dca7,#239b70);color:#062319;font:inherit;font-weight:bold;padding:13px;border-radius:12px;cursor:pointer;margin-top:3px}.submit:hover{filter:brightness(1.08)}.note{font-size:11px;color:var(--muted);line-height:1.7;margin:12px 0 0}.history-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}.history-head h3{margin:0}.tools{display:flex;gap:8px}.tools input{width:150px;padding:9px;font-size:12px}.tools button,.export{border:1px solid var(--line);background:#17241f;color:var(--text);border-radius:10px;padding:9px 11px;cursor:pointer;font:inherit;font-size:12px}.list{display:flex;flex-direction:column;gap:8px}.item{display:flex;align-items:center;gap:12px;padding:12px;background:#0e1714;border:1px solid #1f3029;border-radius:12px}.dot{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:#1a3026;font-size:17px}.item-main{flex:1;min-width:0}.item-main b{display:block;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.item-main small{display:block;color:var(--muted);font-size:11px;margin-top:5px}.amount{font-weight:bold;font-size:13px;white-space:nowrap}.del{border:0;background:transparent;color:#789087;font-size:18px;cursor:pointer;padding:4px 6px}.del:hover{color:var(--red)}.empty{text-align:center;color:var(--muted);padding:35px 10px;font-size:13px}.foot{text-align:center;color:#60766b;font-size:11px;margin-top:22px}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.hero{padding:20px}.stats{gap:8px}.stat{padding:13px}.stat strong{font-size:17px}.top{align-items:flex-start}.history-head{align-items:flex-start;flex-direction:column}.tools{width:100%}.tools input{flex:1;width:auto}}
+@media(max-width:420px){.wrap{padding:18px 12px}.stats{grid-template-columns:1fr}.stat{display:flex;align-items:center;justify-content:space-between}.stat strong{margin:0}.month{font-size:11px}.hero-icon{font-size:35px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="brand"><div class="logo">ج</div><div><h1>رَصيد</h1><p>فلوسك في مكان واحد، من غير وجع دماغ</p></div></div><div class="month" id="today"></div></header>
+<section class="hero"><div><small>إجمالي رصيدك الحالي</small><h2 id="balance">0 ج.م</h2><div class="hint">المتاح معاك بعد حساب كل الدخل والمصاريف</div></div><div class="hero-icon">◈</div></section>
+<section class="stats">
+<div class="stat"><span class="label">إجمالي الدخل</span><strong class="green" id="income">0 ج.م</strong></div>
+<div class="stat"><span class="label">إجمالي المصاريف</span><strong class="red" id="expense">0 ج.م</strong></div>
+<div class="stat"><span class="label">عدد العمليات</span><strong class="gold" id="count">0</strong></div>
+</section>
+<main class="layout">
+<section class="panel">
+<h3>＋ إضافة عملية</h3>
+<div class="types"><button class="type active" id="expenseType" type="button">− مصروف</button><button class="type" id="incomeType" type="button">＋ دخل</button></div>
+<form id="entryForm">
+<div class="field"><label for="desc">اسم العملية</label><input id="desc" maxlength="60" placeholder="مثلاً: غدا، مواصلات، مرتب..." required></div>
+<div class="field"><label for="amount">المبلغ بالجنيه</label><input id="amount" type="number" min="0.01" step="0.01" placeholder="0.00" required></div>
+<div class="field"><label for="category">التصنيف</label><select id="category"><option>أكل وشرب</option><option>مواصلات</option><option>فواتير</option><option>تسوق</option><option>ترفيه</option><option>صحة</option><option>تعليم</option><option>سكن</option><option>راتب</option><option>شغل إضافي</option><option>أخرى</option></select></div>
+<div class="field"><label for="date">التاريخ</label><input id="date" type="date" required></div>
+<button class="submit" type="submit">حفظ العملية</button>
+</form>
+<p class="note">بياناتك بتتحفظ تلقائياً على نفس الجهاز والمتصفح. مش محتاج حساب أو إنترنت بعد فتح الصفحة.</p>
+</section>
+<section class="panel">
+<div class="history-head"><h3>آخر العمليات</h3><div class="tools"><input id="search" placeholder="ابحث في العمليات..."><button class="export" id="export">تصدير CSV ↓</button></div></div>
+<div class="list" id="list"><div class="empty">لسه مفيش عمليات. ابدأ بإضافة أول عملية 👆</div></div>
+</section>
+</main>
+<div class="foot">رَصيد · بياناتك ملكك ومحفوظة محلياً على جهازك</div>
+</div>
+<script>
+const KEY='raseed_transactions_v1';
+let transactions=[];
+try{transactions=JSON.parse(localStorage.getItem(KEY)||'[]');if(!Array.isArray(transactions))transactions=[]}catch{transactions=[]}
+let kind='expense';
+const $=id=>document.getElementById(id);
+const money=n=>new Intl.NumberFormat('ar-EG',{maximumFractionDigits:2}).format(n)+' ج.م';
+const today=new Date();$('today').textContent=today.toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+$('date').value=[today.getFullYear(),String(today.getMonth()+1).padStart(2,'0'),String(today.getDate()).padStart(2,'0')].join('-');
+function save(){localStorage.setItem(KEY,JSON.stringify(transactions));render()}
+function setKind(k){kind=k;$('expenseType').classList.toggle('active',k==='expense');$('incomeType').classList.toggle('active',k==='income');$('category').innerHTML=(k==='expense'?['أكل وشرب','مواصلات','فواتير','تسوق','ترفيه','صحة','تعليم','سكن','أخرى']:['راتب','شغل إضافي','هدية','استرداد مبلغ','أخرى']).map(x=>`<option>${x}</option>`).join('')}
+$('expenseType').onclick=()=>setKind('expense');$('incomeType').onclick=()=>setKind('income');
+$('entryForm').addEventListener('submit',e=>{e.preventDefault();const desc=$('desc').value.trim(),amount=Number($('amount').value),date=$('date').value;if(!desc||!Number.isFinite(amount)||amount<=0||!date)return;transactions.unshift({id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),desc,amount,kind,category:$('category').value,date});save();$('entryForm').reset();$('date').value=date;$('desc').focus()});
+function render(){const inc=transactions.filter(t=>t.kind==='income').reduce((s,t)=>s+t.amount,0),exp=transactions.filter(t=>t.kind==='expense').reduce((s,t)=>s+t.amount,0);$('balance').textContent=money(inc-exp);$('income').textContent=money(inc);$('expense').textContent=money(exp);$('count').textContent=new Intl.NumberFormat('ar-EG').format(transactions.length);
+const q=$('search').value.trim().toLowerCase(),filtered=transactions.filter(t=>(t.desc+' '+t.category).toLowerCase().includes(q));$('list').innerHTML=filtered.length?filtered.map(t=>`<div class="item"><div class="dot">${t.kind==='income'?'↙':'↗'}</div><div class="item-main"><b>${escapeHtml(t.desc)}</b><small>${escapeHtml(t.category)} · ${new Date(t.date+'T12:00:00').toLocaleDateString('ar-EG')}</small></div><span class="amount ${t.kind==='income'?'green':'red'}">${t.kind==='income'?'+':'−'}${money(t.amount)}</span><button class="del" title="حذف العملية" aria-label="حذف العملية" data-id="${t.id}">×</button></div>`).join(''):'<div class="empty">مفيش عمليات مطابقة للبحث.</div>'}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+$('list').addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(!b)return;if(confirm('متأكد إنك عايز تحذف العملية دي؟')){transactions=transactions.filter(t=>t.id!==b.dataset.id);save()}});
+$('search').addEventListener('input',render);
+$('export').onclick=()=>{const rows=[['النوع','الوصف','التصنيف','المبلغ بالجنيه','التاريخ'],...transactions.map(t=>[t.kind==='income'?'دخل':'مصروف',t.desc,t.category,t.amount,t.date])];const csv='\uFEFF'+rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8;'}));a.download='raseed-transactions.csv';a.click();URL.revokeObjectURL(a.href)};
+render();
+</script>
+</body></html>
